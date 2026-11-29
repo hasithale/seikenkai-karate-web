@@ -278,6 +278,7 @@ dialog::backdrop { background: #020b1bc9; }
   .header-inner { gap: 6px; }
   .home-hero .backdrop img { object-position: 67% center; }
   .home-copy { min-height: 500px; }
+  .home-copy h1 { font-size: clamp(14px, 7vw, 29px); white-space: nowrap; }
   .home-hero .home-hero-training { width: 100%; mask-image: linear-gradient(90deg, #000 0%, #000 40%, transparent 100%); }
   .team-mark img { width: 72px; }
   .page-hero .backdrop img { object-position: 71% center; }
