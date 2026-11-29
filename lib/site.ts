@@ -19,16 +19,16 @@ export const site = {
 
 export const headmasters: { name: string; role: string; affiliation: string[]; portrait?: string }[] = [
   {
-    name: 'Nilantha Wickramagalle',
-    portrait: image('headmasters/nilantha-wickramagalle'),
-    role: 'Chairman, Representative & Chief Instructor (Sri Lanka)',
-    affiliation: ['Japan Shotokan Karate Do Seikenkai'],
-  },
-  {
     name: 'Nobuyuki Nakamura',
     portrait: image('headmasters/nobuyuki-nakamura'),
     role: 'Chairman (World)',
     affiliation: ['Japan Shotokan Karate-do Seikenkai'],
+  },
+  {
+    name: 'Nilantha Wickramagalle',
+    portrait: image('headmasters/nilantha-wickramagalle'),
+    role: 'Chairman, Representative & Chief Instructor (Sri Lanka)',
+    affiliation: ['Japan Shotokan Karate Do Seikenkai'],
   },
 ];
 
