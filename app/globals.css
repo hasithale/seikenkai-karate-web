@@ -260,6 +260,15 @@ details > p { margin-top: 8px; font-size: .9rem; }
 .document-panel a, .document-panel small { display: block; font-size: .8rem; color: var(--text); }
 .document-panel a { text-decoration: underline; }
 .belt-system { max-width: 760px; margin-inline: auto; }
+.kyu-grading { max-width: 920px; margin-inline: auto; }
+.kyu-grade + .kyu-grade { margin-top: 10px; }
+.kyu-grade summary { padding: 14px 20px; color: var(--navy); font-weight: 800; cursor: pointer; }
+.kyu-grade[open] summary { border-bottom: 1px solid var(--line); }
+.kyu-grade h3 { font-size: 1rem; }
+.kyu-grade h3:not(:first-child) { margin-top: 16px; }
+.kyu-grade table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.kyu-grade th, .kyu-grade td { padding: 8px clamp(4px, 1vw, 12px); border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.kyu-grade th { background: var(--ice); color: var(--navy); }
 .kata-reference { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
 .kata-reference img { width: 96px; height: auto; }
 .kata-reference-list { margin: 0; padding-inline-start: 1.5rem; list-style: decimal; }

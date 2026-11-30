@@ -1,8 +1,7 @@
 import Image from 'next/image';
-import { Documents } from '@/components/documents';
-import { SyllabusTabs } from '@/components/interaction';
 import { CallToAction, Heading, Hero, pageMetadata } from '@/components/ui';
-import { belts, documents, media } from '@/lib/site';
+import { kyuGrading } from '@/lib/kyu-grading';
+import { belts, media } from '@/lib/site';
 
 export const metadata = pageMetadata('/resources/syllabus','Explore the Shotokan Karate syllabus, belt progression and Okinawa Uechi-ryū kata reference.');
 
@@ -11,8 +10,28 @@ const uechiRyuKata = ['Sanchin', 'Kanshiwa', 'Kanshu', 'Sechin', 'Sesan', 'Seryu
 export default function Page() {
   return <>
     <Hero route="/resources/syllabus" subtitle="Training Curriculum" description="Explore Shotokan training from beginner fundamentals to advanced practice." image={media.banners[1]}/>
-    <section className="wrap section"><Heading eyebrow="Our Training Syllabus" title="Shotokan Karate Syllabus">Sample curriculum and grading guidance pending association approval.</Heading>
-      <div className="split syllabus-layout"><div><SyllabusTabs/><h2 className="ruled">Key Areas in the Syllabus</h2><div className="grid four">{['Kihon','Kata','Kumite','Character Development'].map(title => <div className="card compact-tile" key={title}>{title}</div>)}</div></div><Documents items={documents.slice(0,-1)}/></div>
+    <section className="wrap section">
+      <Heading title="Shotokan Karate Syllabus">Kyu grading requirements for Kihon, Kata and Kumite.</Heading>
+      <section className="kyu-grading" aria-labelledby="kyu-grading">
+        <h2 className="ruled" id="kyu-grading">Kyu Grading Requirements</h2>
+        {kyuGrading.map(({ grade, kihon, kata, kumite, examinerNote }, index) => (
+          <details className="card kyu-grade" key={grade} open={index === 0}>
+            <summary>{grade}</summary>
+            <div className="card-body">
+              <h3>Kihon</h3>
+              <table aria-label={`Kihon for ${grade}`}>
+                <thead><tr><th scope="col">Direction</th><th scope="col">Technique</th><th scope="col">Count</th></tr></thead>
+                <tbody>{kihon.map(([direction, technique]) => (
+                  <tr key={technique}><td>{direction}</td><td>{technique}</td><td>3 times</td></tr>
+                ))}</tbody>
+              </table>
+              <h3>Kata</h3><p>{kata}</p>
+              <h3>Kumite</h3><p>{kumite}</p>
+              {examinerNote && <><h3>Examiner Notes</h3><p>{examinerNote}</p></>}
+            </div>
+          </details>
+        ))}
+      </section>
       <section className="belt-system" aria-labelledby="belt-system">
         <h2 className="ruled" id="belt-system">Karate Belt System</h2>
         <ol className="belt-ranks" role="list">

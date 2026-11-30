@@ -101,6 +101,9 @@ export const gallery: { title: string; src?: string; contain?: boolean }[] = [
   {title:'Nippon Shotokan Karate-do Federation',src:image('gallery/nippon-shotokan-karate-do-federation'),contain:true},
   {title:'Uechi-ryū Karate Grand Master',src:image('gallery/uechi-ryu-karate-grand-master'),contain:true},
   {title:'World Championship as a Karate Judge',src:image('gallery/world-championship-karate-judge'),contain:true},
+  {title:'Karate Competitors and Official',src:image('gallery/karate-competitors-and-official'),contain:true},
+  {title:'NSKF Shotokan Emblem',src:image('gallery/nskf-shotokan-emblem'),contain:true},
+  {title:'Zhou Zhihe and Uechi Kanbun',src:image('gallery/zhou-zhihe-and-uechi-kanbun'),contain:true},
 ];
 
 export const videos: {title: string; src?: string; embed?: string; thumbnail?: string; duration?: string }[] = [
