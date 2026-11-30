@@ -105,6 +105,7 @@ export const gallery: { title: string; src?: string; contain?: boolean }[] = [
 
 export const videos: {title: string; src?: string; embed?: string; thumbnail?: string; duration?: string }[] = [
   {title:'Seikenkai Karate Video',src:'/videos/seikenkai-clip.mp4',thumbnail:media.logo},
+  {title:'Japan Shotokan karate do Seikenkai Sri lanka',src:'/videos/japan-shotokan-karate-do-seikenkai-sri-lanka.mp4',thumbnail:media.logo},
 ];
 
 export const documents: { title: string; href?: string }[] = ['Complete Syllabus', 'Kihon Syllabus', 'Kata Syllabus', 'Kumite Guidelines', 'Belt Requirements', 'Official Rules'].map(title => ({ title }));
