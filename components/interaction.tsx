@@ -8,7 +8,7 @@ import { classes, gallery, media, pages, site, syllabus, videos, type Route } fr
 import { Picture } from './ui';
 
 const menus: {title: string; href: Route; links?: Route[]}[] = [
-  {title: 'Home', href: '/'}, {title: 'Classes', href: '/classes', links: ['/classes/karate','/classes/yoga','/classes/other']},
+  {title: 'Home', href: '/'}, {title: 'Classes', href: '/classes', links: ['/classes/karate','/classes/yoga','/classes/wickramagalle-sports-academy','/classes/knuckle-craft-combat-academy','/classes/bodycombat-hiit']},
   {title: 'Resources', href: '/resources', links: ['/resources/syllabus','/resources/rules']}, {title: 'Contact Us', href: '/contact'},
 ];
 
@@ -107,11 +107,47 @@ export function HeroVideo() {
   return <video ref={video} src={site.heroVideo} poster={media.poster} muted playsInline loop preload="none" aria-hidden="true" onError={() => setFailed(true)}/>;
 }
 
+const achievementPhotos = [
+  { src: '/images/gallery/achievement-1.webp', title: 'Representing Sri Lanka', description: 'Sri Lankan karate athletes line up in their competition uniforms.', alt: 'Sri Lankan karate athletes wearing white uniforms and blue belts' },
+  { src: '/images/gallery/achievement-2.webp', title: 'South Asian Karate Championship', description: 'Medals and certificates from the 2016 championship in New Delhi, India.', alt: 'Three karate athletes holding medals and certificates' },
+  { src: '/images/gallery/achievement-3.webp', title: 'Championship Medalists', description: 'Athletes with their medals at the South Asian Karate Championship.', alt: 'Three medalists in navy jackets and blue belts' },
+  { src: '/images/gallery/national-karate-championship-team-kata.webp', title: 'National Karate Championship — Team Kata', description: 'The Team Kata athletes with their medals and certificates.', alt: 'Three karate athletes in white uniforms holding medals and certificates', portrait: true },
+];
+
+export function AchievementsSlider() {
+  const [active, setActive] = useState(0);
+  const count = achievementPhotos.length;
+  const move = (step: number) => setActive(index => (index + step + count) % count);
+  const photo = achievementPhotos[active];
+
+  return <div className="achievements-slider" role="group" aria-label="Achievement photos" onKeyDown={event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    move(event.key === 'ArrowLeft' ? -1 : 1);
+  }}>
+    <div className="achievements-stage">
+      <div className="achievement-slide" key={photo.src}>
+        <div className="achievement-copy" aria-live="polite">
+          <p className="eyebrow">Achievements</p>
+          <h2>{photo.title}</h2>
+          <p>{photo.description}</p>
+        </div>
+        <Picture src={photo.src} alt={photo.alt} className={photo.portrait ? 'achievement-photo achievement-portrait' : 'achievement-photo'} />
+      </div>
+      <button type="button" className="achievement-arrow achievement-previous" aria-label="Previous achievement photo" onClick={() => move(-1)}><ChevronDown aria-hidden="true" /></button>
+      <button type="button" className="achievement-arrow achievement-next" aria-label="Next achievement photo" onClick={() => move(1)}><ChevronDown aria-hidden="true" /></button>
+      <div className="achievement-dots">
+        {achievementPhotos.map(({src, title}, index) => <button type="button" key={src} aria-label={`Show slide ${index + 1}: ${title}`} aria-current={active === index ? 'true' : undefined} onClick={() => setActive(index)} />)}
+      </div>
+    </div>
+  </div>;
+}
+
 export function Gallery() {
   const [active, setActive] = useState<number | null>(null);
   const move = (step: number) => setActive(index => index === null ? null : (index+step+gallery.length)%gallery.length);
   const item = active === null ? undefined : gallery[active];
-  return <><div className="gallery-grid">{gallery.map((photo, index) => <button className="media-button" key={photo.title} onClick={() => setActive(index)}><Picture src={photo.src} alt={photo.title} placeholder="Gallery photo coming soon"/><strong>{photo.title}</strong></button>)}</div>
+  return <><div className="gallery-grid">{gallery.map((photo, index) => <button className="media-button" key={photo.title} onClick={() => setActive(index)}><Picture src={photo.src} alt={photo.title} placeholder="Gallery photo coming soon" className={photo.contain ? 'gallery-contained' : ''}/><strong>{photo.title}</strong></button>)}</div>
     {item && <Dialog title={item.title} onClose={() => setActive(null)} onKeyDown={event => {
       if (event.key==='ArrowLeft' || event.key==='ArrowRight') {event.preventDefault(); move(event.key==='ArrowLeft'?-1:1);}
     }}><Picture src={item.src} alt={item.title} placeholder="Gallery photo coming soon" className="gallery-full-image"/><div className="dialog-actions"><button className="button" onClick={() => move(-1)}>Previous</button><span aria-live="polite">{(active ?? 0)+1} / {gallery.length}</span><button className="button" onClick={() => move(1)}>Next</button></div></Dialog>}</>;

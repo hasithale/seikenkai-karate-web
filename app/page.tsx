@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Gallery, HeroVideo, Videos } from '@/components/interaction';
+import { AchievementsSlider, Gallery, HeroVideo, Videos } from '@/components/interaction';
 import { ClassCards } from '@/components/programs';
 import { Action, CallToAction, Heading, pageMetadata, Picture } from '@/components/ui';
 import { branches, headmasters, media, site } from '@/lib/site';
@@ -42,6 +42,7 @@ export default function Home() {
         {branch.rank && <p>{branch.rank}</p>}<p>{branch.location}</p><details><summary>View Branch</summary><p>{branch.schedule || "Training schedule coming soon."}</p>{branch.phone ? <a className="text-link" href={'tel:'+branch.phone}>{branch.phone}</a> : <p>Contact number coming soon.</p>}<Link className="text-link" href={'/registration?branch='+branch.id}>Register interest →</Link></details></div>
       </article>)}</div>
     </div></section>
+    <section id="achievements" className="wrap section" aria-label="Achievements"><AchievementsSlider/></section>
     <section className="wrap section home-section"><Heading title="Image Gallery">Karate and yoga training, competitions and association events.</Heading><Gallery/></section>
     <section className="wrap section home-section"><Heading title="Video Clips">Training highlights, competitions and demonstrations.</Heading><Videos/></section>
     <CallToAction image={media.poster}/>

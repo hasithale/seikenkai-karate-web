@@ -29,8 +29,8 @@ export function Hero({route, subtitle, description, image}: {route: Exclude<Rout
   </>;
 }
 
-export function CallToAction({title = 'Start Your Karate Journey Today!', href = '/registration', image = media.banners[1]}: {title?: string; href?: string; image?: string}) {
-  return <section className="cta"><Picture src={image} className="backdrop"/><div className="wrap cta-inner"><div><h2>{title}</h2><p>Build discipline, confidence and fitness with Seikenkai.</p></div><Action href={href}>Register Now</Action></div></section>;
+export function CallToAction({title = 'Start Your Karate Journey Today!', href = '/registration', image = media.banners[1], label = 'Register Now'}: {title?: string; href?: string; image?: string; label?: string}) {
+  return <section className="cta"><Picture src={image} className="backdrop"/><div className="wrap cta-inner"><div><h2>{title}</h2><p>Build discipline, confidence and fitness with Seikenkai.</p></div>{href.startsWith('tel:') ? <a className="button" href={href}>{label}</a> : <Action href={href}>{label}</Action>}</div></section>;
 }
 
 export function pageMetadata(route: Route, description: string): Metadata {

@@ -76,10 +76,16 @@ export const programs: Record<string, Program[]> = {
 export const classes = [
   { id: 'karate', title: 'Karate Classes', tagline: 'Shotokan Karate Training', image: media.karate, detail: media.dojo, description: 'Traditional Shotokan Karate training for children, youth and adults.', benefits: ['Authentic Shotokan syllabus', 'Discipline, focus and confidence', 'Beginners through advanced'] },
   { id: 'yoga', title: 'Yoga Classes', tagline: 'Mind, Body & Balance', image: media.outdoor, detail: media.yoga, description: 'Develop flexibility, strength and balance through guided yoga practice.', benefits: ['Flexibility and mobility', 'Focus and stress management', 'Welcoming to all levels'] },
-  { id: 'other', title: 'Other Classes', tagline: 'More Than Karate', image: '', detail: '', description: 'Complementary programs for fitness, conditioning and personal development.', benefits: ['Strength and conditioning', 'Mobility and well-being', 'Programs for youth and adults'] },
+  { id: 'other', title: 'Wickramagalle Sports Academy', tagline: 'Kandana, Sri Lanka', image: image('wickramagalle-sports-academy'), detail: image('wickramagalle-sports-academy'), description: 'Explore classes and enquire about training at Wickramagalle Sports Academy in Kandana.', benefits: [] },
+  { id: 'knuckle-craft-combat-academy', title: 'Knuckle Craft Combat Academy', tagline: 'Combat Sports Training', image: image('knuckle-craft-combat-academy'), detail: image('knuckle-craft-combat-academy'), description: 'Enquire about classes at Knuckle Craft Combat Academy, led by Priyan Miditha Wickramagalle.', benefits: [] },
+  { id: 'bodycombat-hiit', title: 'BODYCOMBAT HIIT', tagline: 'High-Intensity Combat-Inspired Training', image: image('bodycombat-hiit'), detail: image('bodycombat-hiit'), description: 'High-intensity, combat-inspired fitness training at Wickramagalle Sports Academy.', benefits: ['Burn Calories', 'Build Stamina', 'Improve Fitness', 'Boost Strength'] },
 ];
 
-export const gallery: { title: string; src?: string }[] = [
+export function classHref(id: string) {
+  return `/classes/${id === 'other' ? 'wickramagalle-sports-academy' : id}`;
+}
+
+export const gallery: { title: string; src?: string; contain?: boolean }[] = [
   {title:'Karate Training',src:media.karate},
   {title:'Karate Dojo Practice',src:media.dojo},
   {title:'Yoga Training',src:media.yoga},
@@ -92,6 +98,9 @@ export const gallery: { title: string; src?: string }[] = [
   {title:'Dojo Portrait in Black and White',src:image('gallery/photo-6')},
   {title:'Karate Uniform with Sri Lankan Flag',src:image('gallery/photo-7')},
   {title:'2019 Karate Championship',src:image('gallery/photo-8')},
+  {title:'Nippon Shotokan Karate-do Federation',src:image('gallery/nippon-shotokan-karate-do-federation'),contain:true},
+  {title:'Uechi-ryū Karate Grand Master',src:image('gallery/uechi-ryu-karate-grand-master'),contain:true},
+  {title:'World Championship as a Karate Judge',src:image('gallery/world-championship-karate-judge'),contain:true},
 ];
 
 export const videos: {title: string; src?: string; embed?: string; thumbnail?: string; duration?: string }[] = [
@@ -107,10 +116,16 @@ export const syllabus = [
   ['Belt Levels & Requirements', 'Grading typically considers technical consistency, control, etiquette and readiness for the next level.'],
 ];
 export const belts = [
-  ['White', '#fafafa', 'Learn etiquette and fundamental movement.'], ['Yellow', '#fadc36', 'Demonstrate balance and basic technique.'],
-  ['Orange', '#fa8a36', 'Show consistency in introductory forms.'], ['Green', '#319761', 'Demonstrate coordination and controlled movement.'],
-  ['Blue', '#2052ae', 'Show timing and consistency in supervised practice.'], ['Brown', '#804721', 'Demonstrate control across advanced practice.'],
-  ['Black', '#15171b', 'Show technical proficiency, composure and dojo etiquette.'],
+  { grade: '9th Kyu', color: 'white', background: '#f9faeb', text: '#15171b' },
+  { grade: '8th Kyu', color: 'yellow', background: '#e7df0d', text: '#15171b' },
+  { grade: '7th Kyu', color: 'orange', background: '#f96004', text: '#15171b' },
+  { grade: '6th Kyu', color: 'green', background: '#08c806', text: '#15171b' },
+  { grade: '5th Kyu', color: 'blue', background: '#3630f2', text: '#fff' },
+  { grade: '4th Kyu', color: 'purple', background: '#94078d', text: '#fff' },
+  { grade: '3rd Kyu', color: 'brown', background: '#8b5834', text: '#fff' },
+  { grade: '2nd Kyu', color: 'brown', background: '#8b5834', text: '#fff' },
+  { grade: '1st Kyu', color: 'brown', background: '#8b5834', text: '#fff' },
+  { grade: '1st Dan', color: 'black', background: '#080a05', text: '#fff' },
 ];
 export const rules = [
   ['Respect', 'Treat instructors and fellow students with courtesy in and out of the dojo.'],
@@ -125,7 +140,9 @@ export const rules = [
 ];
 export const pages = {
   '/': 'Home', '/classes': 'Classes', '/classes/karate': 'Karate Classes', '/classes/yoga': 'Yoga Classes',
-  '/classes/other': 'Other Classes', '/resources': 'Resources', '/resources/syllabus': 'Syllabus',
+  '/classes/wickramagalle-sports-academy': 'Wickramagalle Sports Academy', '/classes/knuckle-craft-combat-academy': 'Knuckle Craft Combat Academy',
+  '/classes/bodycombat-hiit': 'BODYCOMBAT HIIT',
+  '/resources': 'Resources', '/resources/syllabus': 'Syllabus',
   '/resources/rules': 'Rules', '/registration': 'Registration', '/contact': 'Contact Us',
 };
 export type Route = keyof typeof pages;
