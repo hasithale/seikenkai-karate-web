@@ -104,7 +104,7 @@ button:disabled { cursor: wait; opacity: .72; }
 .home-hero .hero-actions .button { border-color: #168df3; border-radius: 2px; background: #0649b4d9; box-shadow: 0 0 16px #087eff45; }
 .home-hero .hero-actions .button:hover { background: #086bdc; }
 .home-hero .hero-actions .outline { color: white; background: #051b3c65; }
-.hero-quick-links { position: absolute; z-index: 1; right: auto; bottom: 14px; left: 50%; transform: translateX(-50%); width: min(1100px, calc(100% - 48px)); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 10px 130px 10px 0; border-top: 1px solid #cfe5ff70; border-bottom: 1px solid #cfe5ff70; background: #03132f75; backdrop-filter: blur(5px); }
+.hero-quick-links { position: absolute; z-index: 1; right: auto; bottom: 14px; left: 50%; transform: translateX(-50%); width: min(1100px, calc(100% - 48px)); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 10px 0; border-top: 1px solid #cfe5ff70; border-bottom: 1px solid #cfe5ff70; background: transparent; }
 .hero-quick-links a { min-height: 70px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 5px 8px; color: #fff; text-align: center; font: 700 .8rem/1.2 var(--serif); }
 .hero-quick-links a + a { border-left: 1px solid #cfe5ff70; }
 .hero-quick-links a:hover { color: #79baff; background: #0a3b7550; }
@@ -390,8 +390,11 @@ dialog::backdrop { background: #020b1bc9; }
   .hero-values { gap: 7px 9px; font-size: .67rem; letter-spacing: .06em; }
   .hero-values span + span { padding-left: 9px; }
   .hero-description { font-size: .9rem; }
-  .hero-quick-links { grid-template-columns: repeat(3, minmax(0, 1fr)); bottom: 88px; width: calc(100% - 24px); padding: 5px 0; }
-  .hero-quick-links a { min-height: 55px; gap: 2px; padding: 4px; font-size: .68rem; }
+  .home-hero .hero-actions { gap: 8px; }
+  .home-hero .hero-actions .button { padding-inline: 10px; gap: 8px; font-size: .8rem; white-space: nowrap; }
+  .hero-quick-links { grid-template-columns: repeat(3, minmax(0, 1fr)); bottom: 88px; width: calc(100% - 24px); padding: 3px 0; }
+  .hero-quick-links a { min-height: 48px; gap: 1px; padding: 2px; font-size: .62rem; }
+  .hero-quick-links a svg { width: 22px; height: 22px; }
   .hero-quick-links a:nth-child(4) { border-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
