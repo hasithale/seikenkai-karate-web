@@ -81,6 +81,16 @@ export const classes = [
   { id: 'bodycombat-hiit', title: 'BODYCOMBAT HIIT', tagline: 'High-Intensity Combat-Inspired Training', image: image('bodycombat-hiit'), detail: image('bodycombat-hiit'), description: 'High-intensity, combat-inspired fitness training at Wickramagalle Sports Academy.', benefits: ['Burn Calories', 'Build Stamina', 'Improve Fitness', 'Boost Strength'] },
 ];
 
+const classListingIds = [
+  'karate',
+  'yoga',
+  // 'other', // Wickramagalle Sports Academy
+  // 'knuckle-craft-combat-academy',
+  // 'bodycombat-hiit',
+];
+
+export const classListings = classes.filter(({id}) => classListingIds.includes(id));
+
 export function classHref(id: string) {
   return `/classes/${id === 'other' ? 'wickramagalle-sports-academy' : id}`;
 }

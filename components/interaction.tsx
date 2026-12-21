@@ -8,7 +8,17 @@ import { classes, gallery, media, pages, site, syllabus, videos, type Route } fr
 import { Picture } from './ui';
 
 const menus: {title: string; href: Route; links?: Route[]}[] = [
-  {title: 'Home', href: '/'}, {title: 'Classes', href: '/classes', links: ['/classes/karate','/classes/yoga','/classes/wickramagalle-sports-academy','/classes/knuckle-craft-combat-academy','/classes/bodycombat-hiit']},
+  {title: 'Home', href: '/'}, {
+    title: 'Classes',
+    href: '/classes',
+    links: [
+      '/classes/karate',
+      '/classes/yoga',
+      // '/classes/wickramagalle-sports-academy',
+      // '/classes/knuckle-craft-combat-academy',
+      // '/classes/bodycombat-hiit',
+    ],
+  },
   {title: 'Resources', href: '/resources', links: ['/resources/syllabus','/resources/rules']}, {title: 'Contact Us', href: '/contact'},
 ];
 

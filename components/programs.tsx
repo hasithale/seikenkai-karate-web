@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import { Action, CallToAction, Heading, Hero, Picture } from './ui';
-import { classHref, classes, media, programs } from '@/lib/site';
+import { classHref, classListings, classes, media, programs } from '@/lib/site';
 
 const yogaPhone = { display: '0777778895', href: 'tel:+94777778895' };
 
 export function ClassCards({full = false}: {full?: boolean}) {
-  return <div className="grid four class-cards">{classes.map((item, index) => <article className="card" key={item.id}>
+  return <div className="grid four class-cards">{classListings.map((item, index) => <article className="card" key={item.id}>
     {item.image && <Picture src={item.image} className={item.benefits.length ? '' : 'academy-logo'}/>}
     <div className="card-body"><h3><span className="class-symbol" aria-hidden="true">{['拳','呼','力','拳','力'][index]}</span> {item.title}</h3><p>{item.description}</p>
     {full && item.benefits.length > 0 && <ul className="checks">{item.benefits.map(benefit => <li key={benefit}>{benefit}</li>)}</ul>}
