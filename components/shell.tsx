@@ -50,7 +50,10 @@ export function Footer() {
           {site.social.map(item => <a key={item.name} href={item.url}>{item.name}</a>)}
         </div>
       </div>
-      <div className="footer-bottom wrap">© <CopyrightYear/> {site.name}. All rights reserved.</div>
+      <div className="footer-bottom wrap">
+        <span>© <CopyrightYear/> {site.name}. All rights reserved.</span>
+        <span className="footer-credit">Web Solution Designed &amp; Developed by <a href="https://pixelcreativesolutions.tech/" target="_blank" rel="noopener noreferrer">Pixel Creative Solutions</a></span>
+      </div>
       <WhatsApp/>
     </footer>
   );
