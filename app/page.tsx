@@ -1,25 +1,43 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { AchievementsSlider, Gallery, HeroVideo, Videos } from '@/components/interaction';
+import { Award, BookOpen, CalendarDays, Dumbbell, Scale, Trophy } from 'lucide-react';
+import { AchievementsSlider, Gallery, Videos } from '@/components/interaction';
 import { ClassCards } from '@/components/programs';
 import { Action, CallToAction, Heading, pageMetadata, Picture } from '@/components/ui';
 import { branches, headmasters, media, site } from '@/lib/site';
 
 export const metadata = pageMetadata('/', site.description);
 
+const heroLinks = [
+  { title: 'Karate Training', href: '/classes/karate', Icon: Dumbbell },
+  { title: 'Grading System', href: '/resources/rules', Icon: Award },
+  { title: 'Karate Syllabus', href: '/resources/syllabus', Icon: BookOpen },
+  { title: 'Rules & Regulations', href: '/resources/rules', Icon: Scale },
+  { title: 'Classes & Schedule', href: '/classes', Icon: CalendarDays },
+  { title: 'Events & Achievements', href: '#achievements', Icon: Trophy },
+];
+
 export default function Home() {
   return <>
     <section className="home-hero">
-      <Picture src={media.poster} className="backdrop" priority/>
-      <HeroVideo/>
-      <Picture src={media.dojo} className="backdrop home-hero-training" priority/>
+      <picture className="picture backdrop home-hero-backdrop">
+        <source media="(max-width: 700px)" srcSet="/images/hero-mobile.webp"/>
+        <Image src="/images/hero-desktop.webp" alt="" fill sizes="100vw" preload/>
+      </picture>
       <div className="wrap home-copy">
+        <p className="hero-kanji" aria-hidden="true">松濤館空手道</p>
         <div className="home-hero-text">
-        {/* <div className="team-mark"><Image src={media.tiger} width={130} height={130} alt="Shotokan tiger"/><strong>SEIKENKAI</strong><span>KARATE TEAM</span></div> */}
-        <h1 lang="ja">{site.japanese}</h1><p>{site.name}</p>
-        <div className="hero-actions"><Action href="/registration">Join Classes</Action><Action href="#branches" outline>Explore Branches</Action></div>
+          <p className="hero-kicker">Japan Shotokan Karate do</p>
+          <h1>SEIKENKAI</h1>
+          <p className="hero-region">SRI LANKA</p>
+          <p className="hero-values"><span>TRADITION</span><span>DISCIPLINE</span><span>DEVELOPMENT</span></p>
+          <p className="hero-description">The official Sri Lankan branch of Japan Shotokan Karate do Seikenkai, dedicated to the authentic practice and development of Shotokan Karate-Do.</p>
+          <div className="hero-actions"><Action href="/classes">Explore Classes</Action><Action href="/registration" outline>Join Now</Action></div>
         </div>
       </div>
+      <nav className="hero-quick-links" aria-label="Explore Seikenkai">
+        {heroLinks.map(({title, href, Icon}) => <Link href={href} key={title}><Icon size={27} strokeWidth={1.7} aria-hidden="true"/><span>{title}</span></Link>)}
+      </nav>
     </section>
     <section className="about" id="about"><div className="wrap about-grid"><div><p className="eyebrow">About Seikenkai</p><h2>A Leading Shotokan Karate Association in Sri Lanka</h2><p>Seikenkai brings traditional Japanese Shotokan Karate to students across Sri Lanka. We teach with an emphasis on discipline, respect and steady improvement, helping students build confidence in and beyond the dojo.</p><Action href="/resources/syllabus" outline>Explore Our Training</Action></div><div className="values"><div><span aria-hidden="true">◎</span><p><strong>Traditional Shotokan</strong><br/>Guided, progressive instruction</p></div><div><span aria-hidden="true">◇</span><p><strong>Training for All Ages</strong><br/>Children, youth and adults</p></div><div><span aria-hidden="true">✧</span><p><strong>Character & Fitness</strong><br/>Respect, focus and confidence</p></div></div></div></section>
     <section className="wrap section home-section"><Heading title="Our Classes">Holistic training for the body, mind and character.</Heading><ClassCards/></section>
