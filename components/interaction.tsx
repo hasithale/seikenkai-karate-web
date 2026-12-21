@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ChevronDown, Menu, MessageCircle, Play, X } from 'lucide-react';
+import { ChevronDown, Menu, Play, X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type ReactNode, type KeyboardEvent } from 'react';
 import { classes, gallery, media, pages, site, syllabus, videos, type Route } from '@/lib/site';
@@ -63,7 +63,7 @@ export function Navigation() {
   </div>;
 }
 
-export function Dialog({title, children, onClose, onKeyDown}: {title: string; children: ReactNode; onClose: () => void; onKeyDown?: (event: KeyboardEvent) => void}) {
+export function Dialog({title, children, onClose, onKeyDown, className}: {title: string; children: ReactNode; onClose: () => void; onKeyDown?: (event: KeyboardEvent) => void; className?: string}) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const dialog = ref.current;
@@ -71,7 +71,14 @@ export function Dialog({title, children, onClose, onKeyDown}: {title: string; ch
     dialog?.showModal();
     return () => { dialog?.close(); origin?.focus(); };
   }, []);
-  return <dialog aria-label={title} ref={ref} onCancel={event => {event.preventDefault(); onClose();}} onKeyDown={onKeyDown} onClick={event => {if (event.target === event.currentTarget) onClose();}}>
+  return <dialog className={className} aria-label={title} ref={ref} onCancel={event => {event.preventDefault(); onClose();}} onKeyDown={event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      onClose();
+      return;
+    }
+    onKeyDown?.(event);
+  }} onClick={event => {if (event.target === event.currentTarget) onClose();}}>
     <div className="dialog-inner"><div className="dialog-heading"><h2>{title}</h2><button type="button" className="icon-button" aria-label="Close dialog" onClick={onClose}><X size={21} aria-hidden="true"/></button></div>{children}</div>
   </dialog>;
 }
@@ -81,8 +88,8 @@ export function WhatsApp() {
   const number = site.whatsapp.replace(/\D/g,'');
   const href = 'https://wa.me/'+number+'?text='+encodeURIComponent('Hello Seikenkai Karate Team! I would like to know more about your classes.');
   return <>{/^\d{8,15}$/.test(number)
-    ? <a className="whatsapp" href={href} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><MessageCircle size={19} aria-hidden="true"/> <span>WhatsApp</span></a>
-    : <button className="whatsapp" type="button" onClick={() => setOpen(true)}><MessageCircle size={19} aria-hidden="true"/> <span>WhatsApp</span></button>}
+    ? <a className="whatsapp" href={href} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"/>
+    : <button className="whatsapp" type="button" aria-label="Chat on WhatsApp" onClick={() => setOpen(true)}/>}
     {open && <Dialog title="Chat on WhatsApp" onClose={() => setOpen(false)}><p>The association’s WhatsApp number will be listed here when available.</p><Link className="text-link" href="/contact" onClick={() => setOpen(false)}>Open the contact page →</Link></Dialog>}</>;
 }
 

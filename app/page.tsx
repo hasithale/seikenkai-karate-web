@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Award, BookOpen, CalendarDays, Dumbbell, Scale, Trophy } from 'lucide-react';
 import { AchievementsSlider, Gallery, Videos } from '@/components/interaction';
+import { HeadmasterCard } from '@/components/headmaster-card';
 import { ClassCards } from '@/components/programs';
 import { Action, CallToAction, Heading, pageMetadata, Picture } from '@/components/ui';
 import { branches, headmasters, media, site } from '@/lib/site';
@@ -43,16 +44,7 @@ export default function Home() {
     <section className="wrap section home-section"><Heading title="Our Classes">Holistic training for the body, mind and character.</Heading><ClassCards/></section>
     <section id="branches" className="branch-section"><div className="wrap section home-section"><Heading title="Our Branches & Headmasters">Meet our association leadership and explore our branches.</Heading>
       <div className="grid two headmasters">
-        {headmasters.map(({name, role, affiliation, portrait}) => (
-          <article key={name} className="card headmaster">
-            <Picture src={portrait} alt={name} placeholder="Portrait coming soon" className="headmaster-portrait"/>
-            <div className="card-body">
-              <h3>{name}</h3>
-              <p className="small-label">{role}</p>
-              <p>{affiliation.map(line => <span key={line}>{line}</span>)}</p>
-            </div>
-          </article>
-        ))}
+        {headmasters.map(headmaster => <HeadmasterCard key={headmaster.name} {...headmaster}/>)}
       </div>
       <h3 className="ruled">Branch Profiles</h3>
       <div className="grid four">{branches.map(branch => <article className="card branch" key={branch.id}>

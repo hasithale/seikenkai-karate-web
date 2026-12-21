@@ -151,11 +151,16 @@ button:disabled { cursor: wait; opacity: .72; }
 .checks li::before { content:'✓'; color: var(--blue); font-weight: 800; margin-right: 8px; }
 .branch-section { background: linear-gradient(180deg,#e9f2fd,#f1f7fd); border-block: 1px solid #e1ebf6; }
 .headmasters { margin-bottom: 26px; }
-.headmaster { display: grid; grid-template-columns: minmax(96px, 34%) minmax(0, 1fr); align-items: center; border-top: 3px solid var(--blue); }
+.headmaster { display: grid; grid-template-columns: minmax(88px, 28%) minmax(0, 1fr); align-items: center; border-top: 3px solid var(--blue); }
 .headmaster h3 { font-size: clamp(1.1rem, 2vw, 1.55rem); }
-.headmaster .headmaster-portrait { align-self: stretch; aspect-ratio: 3 / 4; }
+.headmaster .headmaster-portrait { width: 100%; min-width: 0; align-self: stretch; aspect-ratio: 3 / 4; }
 .headmaster-portrait img { object-position: center top; }
 .headmaster .card-body p span { display: block; }
+.headmaster--interactive { position: relative; transition: transform .18s, box-shadow .18s, border-color .18s; }
+.headmaster--interactive:hover { transform: translateY(-3px); border-color: #5599e7; box-shadow: 0 10px 24px #082b5830; }
+.headmaster-profile-hint { display: flex; align-items: center; gap: 5px; margin-top: 12px; color: var(--royal); font-size: .75rem; font-weight: 850; letter-spacing: .035em; }
+.headmaster-card-trigger { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: inherit; background: transparent; color: inherit; cursor: pointer; }
+.headmaster-card-trigger:focus-visible { outline: 3px solid #177be9; outline-offset: 3px; }
 .branch > h3 { margin: 0; padding: 9px 14px; background: var(--royal); color: white; }
 .branch > .picture { aspect-ratio: 16 / 9; }
 .branch-profile { display: flex; align-items: center; gap: 8px; }
@@ -233,8 +238,12 @@ details > p { margin-top: 8px; font-size: .9rem; }
 .footer-join { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; margin-top: 16px; padding: 7px 13px; border: 1px solid #779ccc; border-radius: 6px; color: #fff; font-size: .88rem; font-weight: 750; }
 .footer-join:hover { background: #173b67; }
 .footer-bottom { border-top: 1px solid #ffffff35; padding-block: 15px 24px; padding-inline-end: 128px; color: #d3e1f5; font-size: .78rem; }
-.footer .whatsapp { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 5; background: #126b3a; color: white; border: 1px solid #ffffffb0; border-radius: 30px; padding: 10px 15px; box-shadow: 0 4px 16px #011e4670; min-height: 44px; font-weight: 750; }
-.footer .whatsapp:hover { background: #0d522c; }
+.footer .whatsapp { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 5; width: 56px; height: 56px; min-height: 0; padding: 0; border: 0; border-radius: 14px; background: url('/images/whatsapp-icon.png') center / contain no-repeat; box-shadow: 0 4px 16px #011e4670; }
+.footer .whatsapp:hover { filter: brightness(1.06); }
+@media (prefers-reduced-motion: no-preference) {
+  .footer .whatsapp { animation: whatsapp-float 2.8s ease-in-out infinite; }
+  @keyframes whatsapp-float { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-4px) scale(1.04); } }
+}
 .program-list { display: grid; gap: 12px; }
 .program-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); }
 .program-row .picture { height: 100%; min-height: 170px; aspect-ratio: auto; }
@@ -340,6 +349,55 @@ dialog::backdrop { background: #020b1bc9; }
 .dialog-heading h2 { font-size: 1.4rem; }
 .dialog-actions { margin: 12px 0 0; }
 .icon-button { min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 5px; background: var(--ice); font-size: 1.5rem; color: var(--navy); }
+dialog.sensei-dialog { width: min(980px,calc(100% - 24px)); max-height: 92dvh; overflow: hidden; border: 1px solid #28669f; border-radius: 20px; color: #eef6ff; background: #061426; box-shadow: 0 28px 90px #000b; }
+dialog.sensei-dialog::backdrop { background: #010817d9; backdrop-filter: blur(8px); }
+.sensei-dialog .dialog-inner { position: relative; max-height: 92dvh; overflow-y: auto; padding: 0; scrollbar-color: #2d6aa3 #071426; scrollbar-width: thin; }
+.sensei-dialog .dialog-heading { position: absolute; z-index: 5; top: 14px; right: 14px; margin: 0; }
+.sensei-dialog .dialog-heading h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+.sensei-dialog .dialog-heading .icon-button { width: 44px; height: 44px; border-color: #5993c5; border-radius: 50%; color: #fff; background: #061932e8; box-shadow: 0 4px 16px #0006; }
+.sensei-profile-hero { position: relative; display: grid; grid-template-columns: minmax(235px,.78fr) minmax(0,1.22fr); min-height: 360px; overflow: hidden; border-bottom: 1px solid #1b436b; background: radial-gradient(ellipse at 82% 10%,#0a3a6a 0%,transparent 42%),linear-gradient(125deg,#06162c,#0a1f3a 65%,#07172c); }
+.sensei-profile-hero::before { content: ''; position: absolute; top: -150px; right: -80px; width: 310px; aspect-ratio: 1; border: 1px solid #3c83bd55; border-radius: 50%; box-shadow: 0 0 0 28px #3c83bd12,0 0 0 58px #3c83bd0b; pointer-events: none; }
+.sensei-profile-photo-column { position: relative; z-index: 1; display: flex; align-items: flex-end; min-width: 0; padding: 34px 0 0 28px; }
+.picture.sensei-profile-photo { width: 100%; min-height: 320px; aspect-ratio: 4 / 5; border: 1px solid #487eac; border-bottom: 0; border-radius: 13px 13px 0 0; background: #031126; box-shadow: 0 16px 40px #0005; }
+.sensei-profile-photo img { object-position: center 18%; }
+.sensei-profile-intro { position: relative; z-index: 1; align-self: center; padding: 52px clamp(24px,4vw,48px) 28px 30px; }
+.sensei-profile-kicker { display: flex; align-items: center; gap: 8px; color: #9dcfff; font-size: .68rem; font-weight: 850; letter-spacing: .16em; }
+.sensei-profile-kicker > span { width: 8px; height: 8px; border-radius: 50%; background: #24a5ff; box-shadow: 0 0 14px #24a5ff; }
+.sensei-profile-kicker i { color: #4a88be; font-style: normal; }
+.sensei-profile-intro h2 { margin-top: 14px; color: #fff; font: 800 clamp(2rem,4vw,3rem)/1.02 var(--serif); letter-spacing: -.035em; }
+.sensei-profile-role { margin-top: 10px; color: #b7d8f7; font-size: .84rem; font-weight: 850; letter-spacing: .14em; }
+.sensei-profile-role span { padding-inline: 5px; color: #39a2ff; }
+.sensei-profile-summary { max-width: 53ch; margin-top: 15px; color: #d3e2f2; font-size: .95rem; }
+.sensei-profile-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-top: 24px; }
+.sensei-profile-stats div { display: grid; align-content: start; gap: 4px; padding-top: 11px; border-top: 1px solid #5080a955; }
+.sensei-profile-stats strong { color: #fff; font: 800 1.18rem/1.1 var(--serif); }
+.sensei-profile-stats span { color: #aac3dd; font-size: .69rem; line-height: 1.35; }
+.sensei-profile-content { padding: clamp(22px,3.8vw,38px); background: linear-gradient(160deg,#091a30,#061120 70%); }
+.sensei-profile-section { min-width: 0; }
+.sensei-section-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.sensei-section-index { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 34px; border: 1px solid #3078b2; border-radius: 50%; color: #8ecaff; font: 800 .72rem/1 var(--serif); }
+.sensei-section-heading p { color: #77b8ef; font-size: .62rem; font-weight: 850; letter-spacing: .16em; }
+.sensei-section-heading h3 { margin-top: 3px; color: #f2f7ff; font: 700 1.2rem/1.15 var(--serif); }
+.sensei-credentials { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+.sensei-credential { display: flex; align-items: flex-start; gap: 10px; min-height: 78px; padding: 12px; border: 1px solid #1c3c5e; border-radius: 9px; background: linear-gradient(145deg,#0d2540,#091a2e); }
+.sensei-credential-icon { display: grid; place-items: center; width: 30px; height: 30px; flex: 0 0 30px; border: 1px solid #28639a; border-radius: 8px; color: #66b9ff; background: #0a2b4c; }
+.sensei-credential strong { display: block; color: #f3f8ff; font-size: .82rem; }
+.sensei-credential p { margin-top: 4px; color: #a9bfd5; font-size: .7rem; line-height: 1.4; }
+.sensei-profile-columns { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); gap: clamp(20px,3vw,34px); margin-top: 30px; }
+.sensei-career { margin: 0; padding: 0 0 0 17px; border-left: 1px solid #28547b; list-style: none; }
+.sensei-career li { position: relative; padding: 0 0 19px 12px; }
+.sensei-career li:last-child { padding-bottom: 0; }
+.sensei-career li::before { content: ''; position: absolute; top: 3px; left: -22px; width: 9px; height: 9px; border: 2px solid #0a2038; border-radius: 50%; background: #219cff; box-shadow: 0 0 0 1px #3299ea; }
+.sensei-career-period { color: #7dbbea; font-size: .62rem; font-weight: 850; letter-spacing: .11em; }
+.sensei-career h4, .sensei-honour h4 { margin-top: 3px; color: #f3f7fc; font-size: .88rem; line-height: 1.28; }
+.sensei-career-organization { margin-top: 2px; color: #a9c5df; font-size: .76rem; font-weight: 700; }
+.sensei-career li > p:last-child { margin-top: 5px; color: #9fb3c8; font-size: .76rem; line-height: 1.48; }
+.sensei-honours { display: grid; gap: 9px; }
+.sensei-honour { display: flex; align-items: flex-start; gap: 11px; padding: 11px; border: 1px solid #3b3527; border-radius: 9px; background: linear-gradient(130deg,#171d28,#101a27); }
+.sensei-honour-icon { display: grid; place-items: center; width: 31px; height: 31px; flex: 0 0 31px; border: 1px solid #9a7734; border-radius: 8px; color: #f0c56d; background: #3a2d17; }
+.sensei-honour > div > p { color: #d8b15f; font-size: .59rem; font-weight: 850; letter-spacing: .15em; }
+.sensei-honour h4 { margin-top: 2px; }
+.sensei-honour > div > span { display: block; margin-top: 4px; color: #b4c2d0; font-size: .72rem; line-height: 1.42; }
 .missing { min-height: 45vh; }
 .missing h1 { font-size: clamp(2rem,5vw,3.5rem); }
 .missing p { margin-block: 10px; }
@@ -378,7 +436,7 @@ dialog::backdrop { background: #020b1bc9; }
   .footer::before { opacity: .14; background-size: auto 74%; mask-image: linear-gradient(90deg, transparent 40%, #000 100%); }
   .principles { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .principles h2 { grid-column: 1/-1; margin-bottom: 12px; }
-  .footer .whatsapp { font-size: .79rem; right: max(9px,env(safe-area-inset-right)); bottom: max(9px,env(safe-area-inset-bottom)); }
+  .footer .whatsapp { width: 52px; height: 52px; right: max(9px,env(safe-area-inset-right)); bottom: max(9px,env(safe-area-inset-bottom)); }
 }
 @media (max-width: 700px) {
   .home-hero { min-height: clamp(760px, calc(100svh - 72px), 980px); }
@@ -397,13 +455,52 @@ dialog::backdrop { background: #020b1bc9; }
   .hero-quick-links a svg { width: 22px; height: 22px; }
   .hero-quick-links a:nth-child(4) { border-left: 0; }
 }
+@media (max-width: 700px) {
+  dialog.sensei-dialog { width: calc(100% - 16px); max-height: 92dvh; border-radius: 14px; }
+  .sensei-dialog .dialog-inner { max-height: 92dvh; }
+  .sensei-dialog .dialog-heading { top: 8px; right: 8px; }
+  .sensei-dialog .dialog-heading .icon-button { width: 40px; height: 40px; min-width: 40px; min-height: 40px; }
+  .sensei-profile-hero { grid-template-columns: minmax(94px,.4fr) minmax(0,1fr); min-height: 0; }
+  .sensei-profile-photo-column { padding: 52px 0 14px 14px; }
+  .picture.sensei-profile-photo { min-height: 170px; aspect-ratio: auto; border-radius: 9px; }
+  .sensei-profile-intro { padding: 50px 14px 16px; }
+  .sensei-profile-kicker { gap: 5px; font-size: .55rem; letter-spacing: .1em; }
+  .sensei-profile-kicker > span { width: 6px; height: 6px; flex: 0 0 6px; }
+  .sensei-profile-intro h2 { margin-top: 9px; font-size: clamp(1.25rem,5.7vw,1.75rem); }
+  .sensei-profile-role { margin-top: 7px; font-size: .64rem; letter-spacing: .08em; }
+  .sensei-profile-summary { margin-top: 9px; font-size: .78rem; line-height: 1.4; }
+  .sensei-profile-stats { gap: 7px; margin-top: 13px; }
+  .sensei-profile-stats div { gap: 3px; padding-top: 7px; }
+  .sensei-profile-stats strong { font-size: .88rem; }
+  .sensei-profile-stats span { font-size: .58rem; }
+  .sensei-profile-content { padding: 17px 14px; }
+  .sensei-section-heading { gap: 9px; margin-bottom: 11px; }
+  .sensei-section-index { width: 29px; height: 29px; flex-basis: 29px; }
+  .sensei-section-heading p { font-size: .55rem; }
+  .sensei-section-heading h3 { font-size: 1.04rem; }
+  .sensei-credentials { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+  .sensei-credential { gap: 7px; min-height: 72px; padding: 8px; }
+  .sensei-credential-icon { width: 25px; height: 25px; flex-basis: 25px; }
+  .sensei-credential-icon svg { width: 16px; height: 16px; }
+  .sensei-credential strong { font-size: .72rem; }
+  .sensei-credential p { font-size: .63rem; }
+  .sensei-profile-columns { grid-template-columns: minmax(0,1fr); gap: 24px; margin-top: 24px; }
+  .sensei-career { padding-left: 15px; }
+  .sensei-career li { padding-bottom: 14px; }
+  .sensei-career li::before { left: -20px; }
+  .sensei-career h4, .sensei-honour h4 { font-size: .82rem; }
+  .sensei-career-organization, .sensei-career li > p:last-child { font-size: .7rem; }
+  .sensei-honour { gap: 8px; padding: 9px; }
+  .sensei-honour-icon { width: 28px; height: 28px; flex-basis: 28px; }
+  .sensei-honour > div > span { font-size: .67rem; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
 
 .nav-item button, .mobile-toggle, .icon-button { place-items: center; }
 .nav-item button, .icon-button { display: inline-grid; }
-.footer .whatsapp { display: inline-flex; align-items: center; gap: 6px; }
+.footer .whatsapp { display: inline-block; }
 .video-card > strong svg { display: inline-block; vertical-align: -.14em; }
 @media (max-width: 900px) { .mobile-toggle { display: inline-grid; } }
 

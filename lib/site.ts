@@ -26,7 +26,7 @@ export const headmasters: { name: string; role: string; affiliation: string[]; p
   },
   {
     name: 'Nilantha Wickramagalle',
-    portrait: image('headmasters/nilantha-wickramagalle'),
+    portrait: image('headmasters/nilantha-wickramagalle-portrait'),
     role: 'Chairman, Representative & Chief Instructor (Sri Lanka)',
     affiliation: ['Japan Shotokan Karate Do Seikenkai'],
   },
